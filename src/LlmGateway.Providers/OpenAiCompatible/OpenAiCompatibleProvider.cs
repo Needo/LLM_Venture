@@ -233,7 +233,10 @@ public class OpenAiCompatibleProvider : ILlmProvider
         }
     }
 
-    protected virtual OaiChatRequest BuildRequest(LlmChatRequest request, bool stream) => new()
+    // private protected: overridable by subclasses in this assembly only (none currently
+    // override it), while keeping OaiChatRequest itself internal — the plan's "don't leak
+    // provider DTOs" rule means this signature must never be more accessible than `internal`.
+    private protected virtual OaiChatRequest BuildRequest(LlmChatRequest request, bool stream) => new()
     {
         Model = request.Model,
         Messages = request.Messages.Select(ToWireMessage).ToList(),
