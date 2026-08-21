@@ -1,0 +1,32 @@
+# Development dependencies only. The gateway itself is intended to be run
+# from Visual Studio / `dotnet run` during Phase 1; a Dockerfile for the
+# API can be added once the vertical slice is verified end-to-end.
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: llmgateway
+      POSTGRES_USER: llmgateway
+      POSTGRES_PASSWORD: llmgateway
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
+volumes:
+  postgres-data:
+  ollama-data:
