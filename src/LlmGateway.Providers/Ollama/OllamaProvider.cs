@@ -28,7 +28,10 @@ public sealed class OllamaProvider : ILlmProvider
         Chat = true,
         Streaming = true,
         Embeddings = true,
-        ToolCalling = false,
+        // Ollama's /api/chat accepts a "tools" array and returns message.tool_calls
+        // (complete calls, no ids, arguments as a JSON object). Whether a given
+        // model's chat template actually supports tools is model-dependent.
+        ToolCalling = true,
         UsageReporting = true,
     };
 
@@ -82,7 +85,12 @@ public sealed class OllamaProvider : ILlmProvider
             Model = body.Model ?? request.Model,
             Provider = ProviderName,
             FinishReason = body.DoneReason ?? "stop",
-            Message = new LlmMessage { Role = "assistant", Content = body.Message?.Content },
+            Message = new LlmMessage
+            {
+                Role = "assistant",
+                Content = body.Message?.Content,
+                ToolCalls = MapToolCalls(body.Message?.ToolCalls),
+            },
             Usage = new LlmUsage
             {
                 PromptTokens = body.PromptEvalCount ?? 0,
@@ -111,9 +119,9 @@ public sealed class OllamaProvider : ILlmProvider
         await using var stream = await httpResponse.Content.ReadAsStreamAsync(cancellationToken);
         using var reader = new StreamReader(stream, Encoding.UTF8);
 
-        while (!reader.EndOfStream && !cancellationToken.IsCancellationRequested)
+        string? line;
+        while (!cancellationToken.IsCancellationRequested && (line = await reader.ReadLineAsync(cancellationToken)) is not null)
         {
-            var line = await reader.ReadLineAsync(cancellationToken);
             if (string.IsNullOrWhiteSpace(line)) continue;
 
             OllamaChatResponseLine? parsed;
@@ -135,6 +143,7 @@ public sealed class OllamaProvider : ILlmProvider
                 Model = parsed.Model ?? request.Model,
                 Provider = ProviderName,
                 DeltaContent = parsed.Message?.Content,
+                DeltaToolCalls = MapToolCalls(parsed.Message?.ToolCalls),
                 IsFinal = parsed.Done,
                 FinishReason = parsed.Done ? (parsed.DoneReason ?? "stop") : null,
                 Usage = parsed.Done ? new LlmUsage
@@ -202,7 +211,44 @@ public sealed class OllamaProvider : ILlmProvider
             NumPredict = request.MaxTokens,
             Stop = request.Stop?.ToList(),
         },
+        Tools = request.Tools?.Select(t => new OllamaTool
+        {
+            Function = new OllamaToolFunctionDef
+            {
+                Name = t.Name,
+                Description = t.Description,
+                Parameters = string.IsNullOrWhiteSpace(t.ParametersSchemaJson)
+                    ? null
+                    : JsonSerializer.Deserialize<JsonElement>(t.ParametersSchemaJson),
+            },
+        }).ToList(),
     };
+
+    /// <summary>
+    /// Ollama delivers complete tool calls without ids and with arguments as a JSON
+    /// object (not a string). Synthesize ids and positional indexes so canonical
+    /// consumers see the same shape they get from OpenAI-style providers.
+    /// </summary>
+    private static IReadOnlyList<LlmToolCall>? MapToolCalls(List<OllamaToolCall>? toolCalls)
+    {
+        if (toolCalls is null || toolCalls.Count == 0) return null;
+
+        var result = new List<LlmToolCall>(toolCalls.Count);
+        for (var i = 0; i < toolCalls.Count; i++)
+        {
+            var arguments = toolCalls[i].Function.Arguments;
+            result.Add(new LlmToolCall
+            {
+                Id = Guid.NewGuid().ToString("n"),
+                Name = toolCalls[i].Function.Name ?? "",
+                ArgumentsJson = arguments is { } el && el.ValueKind != JsonValueKind.Undefined
+                    ? el.GetRawText()
+                    : "{}",
+                Index = i,
+            });
+        }
+        return result;
+    }
 
     private async Task EnsureSuccessAsync(HttpResponseMessage response, CancellationToken cancellationToken)
     {

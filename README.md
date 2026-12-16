@@ -1,22 +1,24 @@
-# Universal LLM Gateway — Phase 1 (MVP)
+# Universal LLM Gateway — Phase 1 (MVP) + Phase 2 in progress
 
 An ASP.NET Core Web API that acts as a single, provider-agnostic gateway for
-LLMs — Ollama, LM Studio / any OpenAI-compatible server, and OpenAI cloud —
-behind one OpenAI-compatible surface (`/v1/chat/completions`, `/v1/models`,
-`/v1/embeddings`).
+LLMs — Ollama, LM Studio / any OpenAI-compatible server, OpenAI cloud, Google
+Gemini, and Anthropic Claude — behind one OpenAI-compatible surface
+(`/v1/chat/completions`, `/v1/models`, `/v1/embeddings`).
 
-This is the **Phase 1 vertical slice** described in
-`Universal_llm_gateway_plan.md`: canonical contracts, provider adapters,
-routing, API-key auth, rate limiting, usage logging, health checks, Swagger,
-and unit tests. Gemini, Anthropic, RAG, documents, tools, conversation
-persistence, and the admin UI are Phase 2+ and are called out as extension
-points, not implemented here.
+**Phase 1** (see `Universal_llm_gateway_plan.md`) is complete: canonical
+contracts, provider adapters, routing, API-key auth, rate limiting, usage
+logging, health checks, Swagger, and unit tests.
 
-> **Note on how this was generated:** this solution was written directly as
-> source files (no `dotnet` SDK or NuGet access was available in the sandbox
-> that produced it), so it has **not** been compiled or run. Treat the first
-> build as the real verification step — see "First build" below for the
-> most likely things to fix.
+**Phase 2** work has started. Done so far:
+- Gemini adapter (`LlmGateway.Providers/Gemini`) — generateContent/streamGenerateContent, tool calling, embeddings
+- Anthropic adapter (`LlmGateway.Providers/Anthropic`) — Messages API, streaming, tool calling (no embeddings — Anthropic doesn't offer that API)
+
+Still open from Phase 2 (see plan section 24): quotas, retry/circuit-breaker/fallback policies, conversation persistence, an admin UI/CRUD surface, Redis-backed distributed rate limits, OpenTelemetry dashboards, GPU monitoring. RAG, documents, and tool execution are Phase 3.
+
+> **Note on how this was generated:** all source files were written directly
+> to disk (no sandbox, no compiler in the loop), so nothing here has been
+> compiled by me. Treat the first build as the real verification step — see
+> "First build" below for the most likely things to fix.
 
 ---
 
@@ -32,7 +34,7 @@ LLM_Venture/
     LlmGateway.Contracts/       canonical models + ILlmProvider/ILlmRouter abstractions
     LlmGateway.Domain/          EF Core entities (ApiKey, ProviderConfig, UsageRecord, ...)
     LlmGateway.Infrastructure/  GatewayDbContext, API key hashing
-    LlmGateway.Providers/       OpenAI-compatible, Ollama, OpenAI adapters
+    LlmGateway.Providers/       OpenAI-compatible, Ollama, OpenAI, Gemini, Anthropic adapters
     LlmGateway.Application/     LlmRouter, UsageLogger
     LlmGateway.Api/             ASP.NET Core host: controllers, auth, middleware, Program.cs
     LlmGateway.Tests/           xUnit tests (provider mapping, router resolution)
@@ -95,6 +97,8 @@ Providers live in `appsettings.json` under `"Providers"`. Out of the box:
 - `local-ollama` (Ollama, `http://localhost:11434`) — **enabled**
 - `local-lmstudio` (generic OpenAI-compatible, `http://localhost:1234/v1`) — disabled, flip `Enabled: true` once LM Studio is running
 - `openai-prod` (OpenAI cloud) — disabled, needs `OPENAI_API_KEY`
+- `gemini-prod` (Google Gemini) — disabled, needs `GEMINI_API_KEY`
+- `anthropic-prod` (Anthropic Claude) — disabled, needs `ANTHROPIC_API_KEY`
 
 `ApiKeySecretRef` is a *name*, not a secret — the gateway resolves it from
 configuration/environment at startup (`ResolveSecret` in `Program.cs`), so the
@@ -213,7 +217,7 @@ dotnet test
 
 `LlmGateway.Tests` covers:
 
-- `OpenAiCompatibleProviderTests` — wire-format mapping and error handling against a faked `HttpMessageHandler` (no real network calls, no paid credentials required — see plan section 25).
+- `OpenAiCompatibleProviderTests`, `GeminiProviderTests`, `AnthropicProviderTests` — wire-format mapping and error handling against a faked `HttpMessageHandler` (no real network calls, no paid credentials required — see plan section 25).
 - `LlmRouterTests` — alias/override resolution and `local-only` enforcement, against a real SQLite-in-memory `GatewayDbContext`.
 
 ---
@@ -233,14 +237,13 @@ dotnet test
 
 ## What's deliberately *not* here yet (see plan, Phases 2–4)
 
-- Gemini and Anthropic adapters (the `switch` in `Program.cs` throws a clear
-  `InvalidOperationException` naming this if you set `ProviderType` to either)
 - Quotas, circuit breakers/retry policies, Redis-backed distributed rate limits
 - Conversation persistence, RAG, document ingestion, tool/function execution
 - A real admin UI/CRUD surface for `Providers`/`ModelAliases` (currently
   edited via `appsettings.json` or directly in the database)
-- Database migrations (Phase 1 uses `EnsureCreated()`; switch to
+- Database migrations (still uses `EnsureCreated()`; switch to
   `dotnet ef migrations add InitialCreate` once the schema stabilizes)
+- Anthropic embeddings (not offered by Anthropic's API — `CreateEmbeddingsAsync` throws `NotSupportedException` with a clear message; route embeddings to OpenAI/Gemini/a local provider instead)
 
 ## Security notes
 

@@ -7,6 +7,8 @@ using LlmGateway.Application.Usage;
 using LlmGateway.Contracts.Abstractions;
 using LlmGateway.Infrastructure.Persistence;
 using LlmGateway.Providers;
+using LlmGateway.Providers.Anthropic;
+using LlmGateway.Providers.Gemini;
 using LlmGateway.Providers.Ollama;
 using LlmGateway.Providers.OpenAi;
 using LlmGateway.Providers.OpenAiCompatible;
@@ -101,9 +103,23 @@ builder.Services.AddSingleton<IEnumerable<ILlmProvider>>(sp =>
                 new OpenAiCompatibleOptions { Name = providerConfig.Name, BaseUrl = providerConfig.BaseUrl, ApiKey = apiKey },
                 loggerFactory.CreateLogger($"LlmGateway.Providers.OpenAiCompatibleProvider.{providerConfig.Name}")),
 
+            "Gemini" => new GeminiProvider(
+                httpClient,
+                string.IsNullOrWhiteSpace(providerConfig.BaseUrl)
+                    ? new GeminiOptions { Name = providerConfig.Name, ApiKey = apiKey }
+                    : new GeminiOptions { Name = providerConfig.Name, BaseUrl = providerConfig.BaseUrl, ApiKey = apiKey },
+                loggerFactory.CreateLogger<GeminiProvider>()),
+
+            "Anthropic" => new AnthropicProvider(
+                httpClient,
+                string.IsNullOrWhiteSpace(providerConfig.BaseUrl)
+                    ? new AnthropicOptions { Name = providerConfig.Name, ApiKey = apiKey }
+                    : new AnthropicOptions { Name = providerConfig.Name, BaseUrl = providerConfig.BaseUrl, ApiKey = apiKey },
+                loggerFactory.CreateLogger<AnthropicProvider>()),
+
             _ => throw new InvalidOperationException(
                 $"Provider '{providerConfig.Name}' has unsupported ProviderType '{providerConfig.ProviderType}'. " +
-                "Gemini and Anthropic adapters ship in Phase 2 — see plan section 5."),
+                "Supported types: Ollama, OpenAI, OpenAICompatible, Gemini, Anthropic."),
         };
 
         providers.Add(provider);

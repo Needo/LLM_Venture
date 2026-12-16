@@ -34,6 +34,9 @@ internal sealed class OaiToolCall
     [JsonPropertyName("id")] public string? Id { get; set; }
     [JsonPropertyName("type")] public string Type { get; set; } = "function";
     [JsonPropertyName("function")] public OaiFunctionCall Function { get; set; } = new();
+
+    /// <summary>Streaming fragment position; present on OpenAI-style streamed tool calls.</summary>
+    [JsonPropertyName("index")] public int? Index { get; set; }
 }
 
 internal sealed class OaiFunctionCall

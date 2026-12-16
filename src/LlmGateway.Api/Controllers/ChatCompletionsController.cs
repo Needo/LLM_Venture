@@ -126,6 +126,10 @@ public sealed class ChatCompletionsController : ControllerBase
         Response.Headers["Cache-Control"] = "no-cache";
         Response.Headers["X-Accel-Buffering"] = "no";
 
+        // Stable per-tool-call SSE index synthesis (see MapStreamToolCalls).
+        var toolCallIndexById = new Dictionary<string, int>();
+        var nextToolCallIndex = 0;
+
         await foreach (var chunk in provider.ChatStreamAsync(request, cancellationToken))
         {
             var dto = new ChatCompletionChunkDto
@@ -139,7 +143,12 @@ public sealed class ChatCompletionsController : ControllerBase
                     new()
                     {
                         Index = 0,
-                        Delta = new ChatMessageDto { Role = "assistant", Content = chunk.DeltaContent },
+                        Delta = new ChatMessageDto
+                        {
+                            Role = "assistant",
+                            Content = chunk.DeltaContent,
+                            ToolCalls = MapStreamToolCalls(chunk.DeltaToolCalls, toolCallIndexById, ref nextToolCallIndex),
+                        },
                         FinishReason = chunk.FinishReason,
                     },
                 },
@@ -188,6 +197,7 @@ public sealed class ChatCompletionsController : ControllerBase
                 Id = tc.Id ?? Guid.NewGuid().ToString("n"),
                 Name = tc.Function.Name ?? "",
                 ArgumentsJson = tc.Function.Arguments ?? "{}",
+                Index = tc.Index,
             }).ToList(),
         }).ToList(),
         Temperature = dto.Temperature,
@@ -205,6 +215,38 @@ public sealed class ChatCompletionsController : ControllerBase
         ResponseFormat = dto.ResponseFormat?.Type,
         ProviderOverride = dto.Provider,
     };
+
+    /// <summary>
+    /// Converts canonical streamed tool-call deltas into OpenAI-shaped SSE delta
+    /// entries. Providers that carry wire indexes (OpenAI-compatible upstreams) pass
+    /// them through; for providers that deliver complete calls without indexes
+    /// (Gemini, Ollama) a stable index is synthesized per call id so clients can
+    /// correlate fragments the same way they do with OpenAI streams.
+    /// </summary>
+    private static List<ToolCallDto>? MapStreamToolCalls(
+        IReadOnlyList<LlmToolCall>? deltaToolCalls,
+        Dictionary<string, int> indexById,
+        ref int nextIndex)
+    {
+        if (deltaToolCalls is null || deltaToolCalls.Count == 0) return null;
+
+        var result = new List<ToolCallDto>(deltaToolCalls.Count);
+        foreach (var tc in deltaToolCalls)
+        {
+            var index = tc.Index
+                ?? (!string.IsNullOrEmpty(tc.Id) && indexById.TryGetValue(tc.Id, out var known) ? known : nextIndex++);
+
+            if (!string.IsNullOrEmpty(tc.Id)) indexById[tc.Id] = index;
+
+            result.Add(new ToolCallDto
+            {
+                Id = tc.Id,
+                Index = index,
+                Function = new FunctionCallDto { Name = tc.Name, Arguments = tc.ArgumentsJson },
+            });
+        }
+        return result;
+    }
 
     private static ChatCompletionResponseDto ToDto(LlmChatResponse response) => new()
     {
@@ -225,6 +267,7 @@ public sealed class ChatCompletionsController : ControllerBase
                     ToolCalls = response.Message.ToolCalls?.Select(tc => new ToolCallDto
                     {
                         Id = tc.Id,
+                        Index = tc.Index,
                         Function = new FunctionCallDto { Name = tc.Name, Arguments = tc.ArgumentsJson },
                     }).ToList(),
                 },

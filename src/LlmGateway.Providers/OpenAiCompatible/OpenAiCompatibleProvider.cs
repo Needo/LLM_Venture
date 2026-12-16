@@ -124,9 +124,9 @@ public class OpenAiCompatibleProvider : ILlmProvider
         var id = Guid.NewGuid().ToString("n");
         string? modelSeen = null;
 
-        while (!reader.EndOfStream && !cancellationToken.IsCancellationRequested)
+        string? line;
+        while (!cancellationToken.IsCancellationRequested && (line = await reader.ReadLineAsync(cancellationToken)) is not null)
         {
-            var line = await reader.ReadLineAsync(cancellationToken);
             if (string.IsNullOrWhiteSpace(line)) continue;
             if (!line.StartsWith("data:", StringComparison.Ordinal)) continue;
 
@@ -299,6 +299,7 @@ public class OpenAiCompatibleProvider : ILlmProvider
         Id = tc.Id ?? Guid.NewGuid().ToString("n"),
         Name = tc.Function.Name ?? "",
         ArgumentsJson = tc.Function.Arguments ?? "{}",
+        Index = tc.Index,
     };
 
     protected async Task EnsureSuccessAsync(HttpResponseMessage response, CancellationToken cancellationToken)

@@ -1,0 +1,125 @@
+MSBuild server unavailable: could not connect to the server within the timeout window; the server may have failed to start. Falling back to an in-process build.
+Build started 15/12/2026 3:45:31 pm.
+Project "D:\Development\LLM_Venture\UniversalLlmGateway.sln" on node 1 (Restore target(s)).
+ValidateSolutionConfiguration:
+  Building solution configuration "Debug|Any CPU".
+_GetAllRestoreProjectPathItems:
+  Determining projects to restore...
+Project "D:\Development\LLM_Venture\UniversalLlmGateway.sln" (1) is building "D:\Development\LLM_Venture\src\LlmGateway.Application\LlmGateway.Application.csproj" (3:7) on node 1 (_GenerateProjectRestoreGraph target(s)).
+AddPrunePackageReferences:
+  Loading prune package data from PrunePackageData folder
+Done Building Project "D:\Development\LLM_Venture\src\LlmGateway.Application\LlmGateway.Application.csproj" (_GenerateProjectRestoreGraph target(s)).
+Project "D:\Development\LLM_Venture\UniversalLlmGateway.sln" (1) is building "D:\Development\LLM_Venture\src\LlmGateway.Api\LlmGateway.Api.csproj" (2:6) on node 1 (_GenerateProjectRestoreGraph target(s)).
+AddPrunePackageReferences:
+  Loading prune package data from PrunePackageData folder
+  Loading prune package data from PrunePackageData folder
+Done Building Project "D:\Development\LLM_Venture\src\LlmGateway.Api\LlmGateway.Api.csproj" (_GenerateProjectRestoreGraph target(s)).
+Restore:
+  X.509 certificate chain validation will use the default trust store selected by .NET for code signing.
+  X.509 certificate chain validation will use the default trust store selected by .NET for timestamping.
+  Restoring packages for D:\Development\LLM_Venture\src\LlmGateway.Contracts\LlmGateway.Contracts.csproj...
+  Restoring packages for D:\Development\LLM_Venture\src\LlmGateway.Domain\LlmGateway.Domain.csproj...
+  Restoring packages for D:\Development\LLM_Venture\samples\GatewayChatConsole\GatewayChatConsole.csproj...
+  Restoring packages for D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj...
+  Restoring packages for D:\Development\LLM_Venture\src\LlmGateway.Infrastructure\LlmGateway.Infrastructure.csproj...
+  Restoring packages for D:\Development\LLM_Venture\src\LlmGateway.Tests\LlmGateway.Tests.csproj...
+  Restoring packages for D:\Development\LLM_Venture\src\LlmGateway.Api\LlmGateway.Api.csproj...
+  Restoring packages for D:\Development\LLM_Venture\src\LlmGateway.Application\LlmGateway.Application.csproj...
+  Generating MSBuild file D:\Development\LLM_Venture\samples\GatewayChatConsole\obj\GatewayChatConsole.csproj.nuget.g.props.
+  Generating MSBuild file D:\Development\LLM_Venture\src\LlmGateway.Contracts\obj\LlmGateway.Contracts.csproj.nuget.g.props.
+  Generating MSBuild file D:\Development\LLM_Venture\src\LlmGateway.Domain\obj\LlmGateway.Domain.csproj.nuget.g.props.
+  Writing assets file to disk. Path: D:\Development\LLM_Venture\src\LlmGateway.Contracts\obj\project.assets.json
+  Writing assets file to disk. Path: D:\Development\LLM_Venture\src\LlmGateway.Domain\obj\project.assets.json
+  Writing assets file to disk. Path: D:\Development\LLM_Venture\samples\GatewayChatConsole\obj\project.assets.json
+  Restored D:\Development\LLM_Venture\samples\GatewayChatConsole\GatewayChatConsole.csproj (in 159 ms).
+  Restored D:\Development\LLM_Venture\src\LlmGateway.Domain\LlmGateway.Domain.csproj (in 159 ms).
+  Restored D:\Development\LLM_Venture\src\LlmGateway.Contracts\LlmGateway.Contracts.csproj (in 159 ms).
+D:\Development\LLM_Venture\src\LlmGateway.Api\LlmGateway.Api.csproj : error NU1301: Unable to load the service index for source https://api.nuget.org/v3/index.json. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Api\LlmGateway.Api.csproj : error NU1301:   The SSL connection could not be established, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Api\LlmGateway.Api.csproj : error NU1301:   Authentication failed, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Api\LlmGateway.Api.csproj : error NU1301:   No credentials are available in the security package [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+  Generating MSBuild file D:\Development\LLM_Venture\src\LlmGateway.Api\obj\LlmGateway.Api.csproj.nuget.g.props.
+  Generating MSBuild file D:\Development\LLM_Venture\src\LlmGateway.Api\obj\LlmGateway.Api.csproj.nuget.g.targets.
+  Writing assets file to disk. Path: D:\Development\LLM_Venture\src\LlmGateway.Api\obj\project.assets.json
+  Failed to restore D:\Development\LLM_Venture\src\LlmGateway.Api\LlmGateway.Api.csproj (in 5.68 sec).
+D:\Development\LLM_Venture\src\LlmGateway.Tests\LlmGateway.Tests.csproj : error NU1301: Unable to load the service index for source https://api.nuget.org/v3/index.json. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Tests\LlmGateway.Tests.csproj : error NU1301:   The SSL connection could not be established, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Tests\LlmGateway.Tests.csproj : error NU1301:   Authentication failed, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Tests\LlmGateway.Tests.csproj : error NU1301:   No credentials are available in the security package [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+  Generating MSBuild file D:\Development\LLM_Venture\src\LlmGateway.Tests\obj\LlmGateway.Tests.csproj.nuget.g.props.
+  Generating MSBuild file D:\Development\LLM_Venture\src\LlmGateway.Tests\obj\LlmGateway.Tests.csproj.nuget.g.targets.
+  Writing assets file to disk. Path: D:\Development\LLM_Venture\src\LlmGateway.Tests\obj\project.assets.json
+  Failed to restore D:\Development\LLM_Venture\src\LlmGateway.Tests\LlmGateway.Tests.csproj (in 11.3 sec).
+D:\Development\LLM_Venture\src\LlmGateway.Infrastructure\LlmGateway.Infrastructure.csproj : error NU1301: Unable to load the service index for source https://api.nuget.org/v3/index.json. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Infrastructure\LlmGateway.Infrastructure.csproj : error NU1301:   The SSL connection could not be established, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Infrastructure\LlmGateway.Infrastructure.csproj : error NU1301:   Authentication failed, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Infrastructure\LlmGateway.Infrastructure.csproj : error NU1301:   No credentials are available in the security package [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+  Generating MSBuild file D:\Development\LLM_Venture\src\LlmGateway.Infrastructure\obj\LlmGateway.Infrastructure.csproj.nuget.g.props.
+  Generating MSBuild file D:\Development\LLM_Venture\src\LlmGateway.Infrastructure\obj\LlmGateway.Infrastructure.csproj.nuget.g.targets.
+  Writing assets file to disk. Path: D:\Development\LLM_Venture\src\LlmGateway.Infrastructure\obj\project.assets.json
+  Failed to restore D:\Development\LLM_Venture\src\LlmGateway.Infrastructure\LlmGateway.Infrastructure.csproj (in 17.15 sec).
+D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj : error NU1301: Unable to load the service index for source https://api.nuget.org/v3/index.json. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj : error NU1301:   The SSL connection could not be established, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj : error NU1301:   Authentication failed, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj : error NU1301:   No credentials are available in the security package [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+  Generating MSBuild file D:\Development\LLM_Venture\src\LlmGateway.Providers\obj\LlmGateway.Providers.csproj.nuget.g.props.
+  Generating MSBuild file D:\Development\LLM_Venture\src\LlmGateway.Providers\obj\LlmGateway.Providers.csproj.nuget.g.targets.
+  Writing assets file to disk. Path: D:\Development\LLM_Venture\src\LlmGateway.Providers\obj\project.assets.json
+  Failed to restore D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj (in 22.72 sec).
+D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj : error NU1301: Unable to load the service index for source https://api.nuget.org/v3/index.json. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj : error NU1301:   The SSL connection could not be established, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj : error NU1301:   Authentication failed, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj : error NU1301:   No credentials are available in the security package [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Application\LlmGateway.Application.csproj : error NU1301: Unable to load the service index for source https://api.nuget.org/v3/index.json. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Application\LlmGateway.Application.csproj : error NU1301:   The SSL connection could not be established, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Application\LlmGateway.Application.csproj : error NU1301:   Authentication failed, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Application\LlmGateway.Application.csproj : error NU1301:   No credentials are available in the security package [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+  Generating MSBuild file D:\Development\LLM_Venture\src\LlmGateway.Application\obj\LlmGateway.Application.csproj.nuget.g.props.
+  Generating MSBuild file D:\Development\LLM_Venture\src\LlmGateway.Application\obj\LlmGateway.Application.csproj.nuget.g.targets.
+  Writing assets file to disk. Path: D:\Development\LLM_Venture\src\LlmGateway.Application\obj\project.assets.json
+  Failed to restore D:\Development\LLM_Venture\src\LlmGateway.Application\LlmGateway.Application.csproj (in 28.56 sec).
+  
+  NuGet Config files used:
+      C:\Users\munawar\AppData\Roaming\NuGet\NuGet.Config
+      C:\Program Files (x86)\NuGet\Config\Microsoft.VisualStudio.FallbackLocation.config
+      C:\Program Files (x86)\NuGet\Config\Microsoft.VisualStudio.Offline.config
+  
+  Feeds used:
+      https://api.nuget.org/v3/index.json
+      C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\
+      C:\Program Files\dotnet\library-packs
+Done Building Project "D:\Development\LLM_Venture\UniversalLlmGateway.sln" (Restore target(s)) -- FAILED.
+
+Build FAILED.
+
+"D:\Development\LLM_Venture\UniversalLlmGateway.sln" (Restore target) (1) ->
+(Restore target) -> 
+  D:\Development\LLM_Venture\src\LlmGateway.Api\LlmGateway.Api.csproj : error NU1301: Unable to load the service index for source https://api.nuget.org/v3/index.json. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Api\LlmGateway.Api.csproj : error NU1301:   The SSL connection could not be established, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Api\LlmGateway.Api.csproj : error NU1301:   Authentication failed, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Api\LlmGateway.Api.csproj : error NU1301:   No credentials are available in the security package [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+  D:\Development\LLM_Venture\src\LlmGateway.Tests\LlmGateway.Tests.csproj : error NU1301: Unable to load the service index for source https://api.nuget.org/v3/index.json. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Tests\LlmGateway.Tests.csproj : error NU1301:   The SSL connection could not be established, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Tests\LlmGateway.Tests.csproj : error NU1301:   Authentication failed, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Tests\LlmGateway.Tests.csproj : error NU1301:   No credentials are available in the security package [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+  D:\Development\LLM_Venture\src\LlmGateway.Infrastructure\LlmGateway.Infrastructure.csproj : error NU1301: Unable to load the service index for source https://api.nuget.org/v3/index.json. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Infrastructure\LlmGateway.Infrastructure.csproj : error NU1301:   The SSL connection could not be established, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Infrastructure\LlmGateway.Infrastructure.csproj : error NU1301:   Authentication failed, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Infrastructure\LlmGateway.Infrastructure.csproj : error NU1301:   No credentials are available in the security package [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+  D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj : error NU1301: Unable to load the service index for source https://api.nuget.org/v3/index.json. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj : error NU1301:   The SSL connection could not be established, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj : error NU1301:   Authentication failed, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj : error NU1301:   No credentials are available in the security package [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+  D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj : error NU1301: Unable to load the service index for source https://api.nuget.org/v3/index.json. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj : error NU1301:   The SSL connection could not be established, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj : error NU1301:   Authentication failed, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj : error NU1301:   No credentials are available in the security package [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+  D:\Development\LLM_Venture\src\LlmGateway.Application\LlmGateway.Application.csproj : error NU1301: Unable to load the service index for source https://api.nuget.org/v3/index.json. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Application\LlmGateway.Application.csproj : error NU1301:   The SSL connection could not be established, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Application\LlmGateway.Application.csproj : error NU1301:   Authentication failed, see inner exception. [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Application\LlmGateway.Application.csproj : error NU1301:   No credentials are available in the security package [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+
+    0 Warning(s)
+    6 Error(s)
+
+Time Elapsed 00:00:29.80

@@ -1,0 +1,11 @@
+  Determining projects to restore...
+  Restored D:\Development\LLM_Venture\src\LlmGateway.Providers\LlmGateway.Providers.csproj (in 8.86 sec).
+D:\Development\LLM_Venture\src\LlmGateway.Infrastructure\LlmGateway.Infrastructure.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+D:\Development\LLM_Venture\src\LlmGateway.Application\LlmGateway.Application.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+  Restored D:\Development\LLM_Venture\src\LlmGateway.Infrastructure\LlmGateway.Infrastructure.csproj (in 11.24 sec).
+  Restored D:\Development\LLM_Venture\src\LlmGateway.Application\LlmGateway.Application.csproj (in 11.24 sec).
+D:\Development\LLM_Venture\src\LlmGateway.Api\LlmGateway.Api.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+  Restored D:\Development\LLM_Venture\src\LlmGateway.Api\LlmGateway.Api.csproj (in 12.6 sec).
+D:\Development\LLM_Venture\src\LlmGateway.Tests\LlmGateway.Tests.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q [D:\Development\LLM_Venture\UniversalLlmGateway.sln]
+  Restored D:\Development\LLM_Venture\src\LlmGateway.Tests\LlmGateway.Tests.csproj (in 13.79 sec).
+  3 of 8 projects are up-to-date for restore.

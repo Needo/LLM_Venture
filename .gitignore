@@ -79,6 +79,7 @@ appsettings.*.local.json
 .env
 *.pfx
 *.p12
+scripts/.gateway-api-key.txt
 
 # OS files
 .DS_Store

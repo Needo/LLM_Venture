@@ -1,0 +1,4 @@
+Test run for D:\Development\LLM_Venture\src\LlmGateway.Tests\bin\Debug\net10.0\LlmGateway.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    13, Skipped:     0, Total:    13, Duration: 1 s - LlmGateway.Tests.dll (net10.0)

@@ -42,6 +42,14 @@ public sealed class ToolCallDto
     [JsonPropertyName("id")] public string? Id { get; set; }
     [JsonPropertyName("type")] public string Type { get; set; } = "function";
     [JsonPropertyName("function")] public FunctionCallDto Function { get; set; } = new();
+
+    /// <summary>
+    /// OpenAI streaming position index for tool-call fragments. Omitted when the
+    /// provider delivered complete (unindexed) tool calls.
+    /// </summary>
+    [JsonPropertyName("index")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Index { get; set; }
 }
 
 public sealed class FunctionCallDto

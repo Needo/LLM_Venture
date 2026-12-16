@@ -38,4 +38,11 @@ public sealed class LlmToolCall
     public required string Name { get; init; }
     /// <summary>Raw JSON-encoded arguments as produced by the model.</summary>
     public required string ArgumentsJson { get; init; }
+
+    /// <summary>
+    /// Positional index of this tool call within the assistant message, when the
+    /// upstream protocol carries one (OpenAI-style streaming fragments do). Null
+    /// for providers that deliver complete, unindexed tool calls (Gemini, Ollama).
+    /// </summary>
+    public int? Index { get; init; }
 }
