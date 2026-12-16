@@ -81,6 +81,15 @@ appsettings.*.local.json
 *.p12
 scripts/.gateway-api-key.txt
 
+# Session tool redirects (dotnet CLI home, NuGet cache, local tools)
+.dotnet-cli/
+.nuget-packages/
+.dotnet-tools/
+
+# Session build/test logs
+*-log.txt
+*-log2.txt
+
 # OS files
 .DS_Store
 Thumbs.db

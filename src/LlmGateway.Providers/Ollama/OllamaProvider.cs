@@ -241,8 +241,8 @@ public sealed class OllamaProvider : ILlmProvider
             {
                 Id = Guid.NewGuid().ToString("n"),
                 Name = toolCalls[i].Function.Name ?? "",
-                ArgumentsJson = arguments is { } el && el.ValueKind != JsonValueKind.Undefined
-                    ? el.GetRawText()
+                ArgumentsJson = arguments.HasValue && arguments.Value.ValueKind != JsonValueKind.Undefined
+                    ? arguments.Value.GetRawText()
                     : "{}",
                 Index = i,
             });

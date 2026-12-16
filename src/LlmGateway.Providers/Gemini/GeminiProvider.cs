@@ -322,12 +322,13 @@ public sealed class GeminiProvider : ILlmProvider
             if (fc is null) continue;
 
             result ??= new List<LlmToolCall>();
+            // result.Count is evaluated before Add — it is the index this call will get.
             result.Add(new LlmToolCall
             {
                 Id = Guid.NewGuid().ToString("n"),
                 Name = fc.Name,
                 ArgumentsJson = fc.Args.ValueKind != JsonValueKind.Undefined ? fc.Args.GetRawText() : "{}",
-                Index = result.Count - 1,
+                Index = result.Count,
             });
         }
         return result;

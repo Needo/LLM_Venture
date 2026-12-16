@@ -94,17 +94,50 @@ OpenTelemetry, GPU monitoring. RAG/documents/tool-execution remain Phase 3.
 ## 3. Proposal — three short phases
 
 ### Phase 1 — Make it real end-to-end (≈1 session)
-- [x] Build verified (0 errors), tests 13/13 green — done this session.
-- [ ] Bump `SQLitePCLRaw` (clears NU1903), fix 5× CA2024 → warnings ≈ 0.
-- [ ] Wire **DSH → gateway**: add a `universal-gateway` custom provider in the
-      desktop profile (`api: openai-completions`,
-      `baseURL: http://localhost:5080/v1`, compat flags from §2.4), with models
-      named after gateway aliases (`auto`, `local-fast`, `cloud-smart`, …).
-- [ ] Wire **Cline → gateway**: Cline's "OpenAI Compatible" provider,
-      base URL `http://localhost:5080/v1`, key = bootstrapped `gw_live_…`.
-- [ ] Fix streaming tool-call pass-through (gap #1) + add a streaming-tool test.
-- [ ] Smoke matrix: DSH→gateway→{ollama, lmstudio, gemini}, Cline→gateway→{…},
-      using the existing `scripts/` plus one new `scripts/Test-StreamingToolCall.ps1`.
+- [x] Build verified (0 errors), tests 13/13 green — done 2026-12-15.
+- [x] Bump `SQLitePCLRaw` (clears NU1903), fix 5× CA2024 → **build now 0 warnings, 0 errors** (2026-12-16).
+- [x] Fix streaming tool-call pass-through (gap #1): providers now normalize
+      tool-call deltas (OpenAI fragments pass through with wire index; Anthropic
+      `tool_use`/`input_json_delta` accumulated; Gemini `functionCall` parts and
+      Ollama `tool_calls` mapped with synthesized ids/indexes; controller emits
+      OpenAI-shaped `delta.tool_calls` with stable indexes). +3 tests
+      (`StreamingToolCallTests`) — one immediately caught an off-by-one in the
+      Gemini mapping, now fixed. Suite: 16 tests. (2026-12-16)
+- [x] Gateway **running and smoke-tested end-to-end** (2026-12-16):
+      `/v1/models` → 10 Ollama models; non-streaming + streaming chat via
+      alias `local-fast` → gemma3:1b confirmed; API key bootstrapped to
+      `scripts\.gateway-api-key.txt`.
+- [x] Wiring guide written: `docs/CLIENT-WIRING.md` (exact DSH GUI steps,
+      Cline config values, LM Studio token enablement, cloud-key table).
+- [ ] **User action (≈2 min):** add the `universal-gateway` custom provider in
+      DSH Settings → Models (guide §1), then pick a model and chat.
+- [ ] **User action:** configure Cline per guide §2; verify a tool-calling
+      round-trip against `local-code` (qwen2.5-coder) or a cloud model.
+- [ ] Enable `local-lmstudio` once `LMSTUDIO_API_KEY` exists (guide §3).
+
+### Verified end-to-end 2026-12-16 (round 2)
+- **Native tool calling works through the gateway → Ollama:** `qwen3.5:latest`
+  (alias `auto`) returns structured `tool_calls` (id, name,
+  `{"city":"London"}`, index 0). `qwen2.5-coder:latest` instead mimics tool
+  calls as plain text — its Ollama template lacks native tool support. Cline
+  should use `auto` locally; cloud models for heavier agent loops.
+- **`/v1/models` now lists routing aliases** (DB-managed first, then config;
+  owned_by `gateway-routing`), so DSH discovery and Cline can use `auto`,
+  `local-fast`, … directly as model ids.
+- Gateway kept running as a background job for client wiring tests.
+
+### Environment facts verified 2026-12-16
+- Ollama **is running** at `localhost:11434` (and `dev2030:11434` resolves to the
+  same host — same model list). Models present include every alias target:
+  `gemma3:1b`, `qwen3.5:latest`, `gpt-oss:20b`, `qwen2.5-coder:latest`, plus
+  `mistral:latest`, `codellama:7b`, `deepseek-coder:6.7b`, `phi3:latest`,
+  `qwen2-math:7b`, `gemma4:latest`.
+- LM Studio **is running** at `localhost:1234` but requires a Bearer token
+  (HTTP 401 without one). The DSH profile already references `LMSTUDIO_API_KEY`;
+  the gateway's `local-lmstudio` provider needs the same key via
+  `ApiKeySecretRef`/env before it can list models.
+- Loopback networking works from the sandbox; only outbound internet is blocked
+  (hence the escalation approvals for NuGet restore/test runs).
 
 ### Phase 2 — Providers & free models (config-only, ≈half session)
 - [ ] Decide "grop" (Grok vs Groq) and add provider presets:
